@@ -42,7 +42,7 @@ export class ActivityService {
   async list(query: ActivityQueryDto) {
     const page = normalizePage(query.page);
     const pageSize = normalizePageSize(query.pageSize, 20);
-    const filter: Record<string, unknown> = {};
+    const filter: any = {};
     if (query.userId) filter.userId = Number(query.userId);
     if (query.action) filter.action = query.action;
     if (query.search && query.search.trim()) {
