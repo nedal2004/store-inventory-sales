@@ -1,0 +1,13 @@
+{
+  "name": "store-inventory-sales",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "npm --prefix apps/api install && npm --prefix apps/web install",
+    "api": "npm --prefix apps/api run start:dev",
+    "web": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/api run build && npm --prefix apps/web run build",
+    "test": "npm --prefix apps/api test",
+    "seed": "npm --prefix apps/api run seed"
+  }
+}
