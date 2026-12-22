@@ -37,13 +37,14 @@ import { UsersModule } from './users/users.module';
             synchronize: true,
           };
         }
-        const dbPath = config.get<string>('SQLITE_PATH') || 'data/store.sqlite';
+        const dbPath = config.get<string>('SQLITE_PATH') || 'data/store.sqljs';
         if (dbPath !== ':memory:') {
           mkdirSync(dirname(dbPath), { recursive: true });
         }
         return {
-          type: 'better-sqlite3' as const,
-          database: dbPath,
+          type: 'sqljs' as const,
+          autoSave: dbPath !== ':memory:',
+          location: dbPath === ':memory:' ? undefined : dbPath,
           entities: ENTITIES,
           synchronize: true,
         };

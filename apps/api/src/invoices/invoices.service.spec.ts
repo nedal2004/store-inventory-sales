@@ -4,7 +4,7 @@ import { Role } from '../common/enums/role.enum';
 import { ENTITIES, Customer, Invoice, InvoiceItem, Product, StockMovement, User } from '../database/entities';
 import { InvoicesService } from './invoices.service';
 
-describe('InvoicesService (SQLite in-memory)', () => {
+describe('InvoicesService (sql.js in-memory)', () => {
   let ds: DataSource;
   let service: InvoicesService;
   let productRepo: Repository<Product>;
@@ -17,7 +17,7 @@ describe('InvoicesService (SQLite in-memory)', () => {
   let notifyLowStock: jest.Mock;
 
   beforeEach(async () => {
-    ds = new DataSource({ type: 'better-sqlite3', database: ':memory:', entities: ENTITIES, synchronize: true });
+    ds = new DataSource({ type: 'sqljs', autoSave: false, entities: ENTITIES, synchronize: true });
     await ds.initialize();
     productRepo = ds.getRepository(Product);
     invoiceRepo = ds.getRepository(Invoice);
